@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>早起き対決</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="period-setting">
+            <span id="current-period-display">期間: --/-- ~ --/--</span>
+            <button class="btn-change-period" id="btn-open-period">期間変更</button>
+        </div>
+
+        <div class="score-board">
+            <div id="area-keito" class="score-area">
+                <span class="crown hidden">👑</span>
+                <span class="name">けいと</span>
+                <span class="count"><b id="score-keito">0</b>勝</span>
+            </div>
+            
+            <div class="vs">vs</div>
+
+            <div id="area-niko" class="score-area">
+                <span class="crown hidden">👑</span>
+                <span class="name">にこ</span>
+                <span class="count"><b id="score-niko">0</b>勝</span>
+            </div>
+        </div>
+        
+        <div class="calendar-control">
+            <button id="prevMonth">&lt;</button>
+            <h1 id="currentMonth">----年 --月</h1>
+            <button id="nextMonth">&gt;</button>
+        </div>
+    </header>
+
+    <div id="calendar" class="calendar-grid">
+        </div>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>結果を入力</h3>
+            <div class="button-group">
+                <button class="btn-keito" onclick="selectWinner('keito')">けいと</button>
+                <button class="btn-niko" onclick="selectWinner('niko')">にこ</button>
+            </div>
+            <button class="btn-draw" onclick="selectWinner('draw')">引き分け</button>
+            <button class="btn-cancel" onclick="closeModal()">キャンセル</button>
+            <button class="btn-clear" onclick="selectWinner(null)">クリア（取り消し）</button>
+        </div>
+    </div>
+
+    <div id="period-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>集計期間の設定</h3>
+            <div class="date-inputs">
+                <label>開始: <input type="date" id="date-start"></label>
+                <label>終了: <input type="date" id="date-end"></label>
+            </div>
+            <button class="btn-calc" onclick="applyPeriod()">この期間で集計</button>
+            <button class="btn-cancel" onclick="closePeriodModal()">閉じる</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
